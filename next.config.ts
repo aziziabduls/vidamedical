@@ -33,4 +33,11 @@ const nextConfig: NextConfig = {
   },
 };
 
+module.exports = {
+  images: {
+    unoptimized: true,
+  },
+  devIndicators: false
+}
+
 export default nextConfig;

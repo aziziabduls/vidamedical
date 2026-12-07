@@ -16,8 +16,9 @@ import {
 } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import CTABanner from '@/components/CTABanner';
+import DoctorAvatar from '@/components/DoctorAvatar';
 import { useBooking } from '@/components/BookingProvider';
-import { CLINIC_CONTACT } from '@/lib/clinic-data';
+import { CLINIC_CONTACT, DOCTORS } from '@/lib/clinic-data';
 import {
   fadeUpVariants,
   staggerContainerVariants,
@@ -115,7 +116,7 @@ export default function TentangKamiClient() {
                   <Clock className="w-4 h-4 text-[#0472B5] shrink-0 mt-0.5" strokeWidth={1.5} />
                   <div>
                     <div className="font-medium text-[#0B2545]">Jam Operasional</div>
-                    <div className="text-slate-600 font-mono tabular-nums mt-0.5">
+                    <div className="text-slate-600 tabular-nums mt-0.5">
                       {CLINIC_CONTACT.hoursShort}
                     </div>
                   </div>
@@ -132,6 +133,79 @@ export default function TentangKamiClient() {
                 className="object-cover"
               />
             </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Doctor Highlights */}
+      <section id="tim-dokter" className="pb-12 sm:pb-16 scroll-mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-3 text-xs font-medium text-[#0472B5] mb-2">
+                <span>Tim medis kami</span>
+                <span className="w-10 h-px bg-[#0472B5]/35" aria-hidden="true" />
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-[#0B2545] tracking-tight">
+                Highlight Dokter Vida Medical Centre
+              </h2>
+              <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Klik profil dokter untuk melihat latar belakang pendidikan, fokus penanganan klinis, dan jadwal praktik di Gedung The Vida.
+              </p>
+            </div>
+          </div>
+
+          <motion.div
+            variants={staggerContainerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          >
+            {DOCTORS.map((doctor) => (
+              <motion.div
+                key={doctor.slug}
+                variants={staggerItemVariants}
+                className="flex"
+              >
+                <Link
+                  href={`/tentang-kami/dokter/${doctor.slug}`}
+                  className="group w-full bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(11,37,69,0.04)] hover:border-[#0472B5]/40 hover:shadow-[0_10px_28px_rgba(11,37,69,0.07)] transition-all flex flex-col overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0472B5]"
+                >
+                  <DoctorAvatar doctor={doctor} variant="card" />
+
+                  <div className="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="text-[11px] font-medium text-[#0472B5]">
+                        {doctor.unit}
+                      </div>
+                      <h3 className="mt-1 text-base font-semibold text-[#0B2545] group-hover:text-[#0472B5] transition-colors leading-snug">
+                        {doctor.name}
+                      </h3>
+                      <p className="mt-0.5 text-xs font-medium text-slate-500">
+                        {doctor.role}
+                      </p>
+                      <p className="mt-3 text-sm text-slate-600 leading-relaxed line-clamp-3">
+                        {doctor.shortBio}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+                      <span className="text-slate-500 truncate">
+                        {doctor.schedule[0]?.day}
+                      </span>
+                      <span className="inline-flex items-center gap-1 font-medium text-[#0472B5] shrink-0">
+                        <span>Lihat Profil</span>
+                        <ArrowRight
+                          className="w-3.5 h-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                          strokeWidth={1.75}
+                        />
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>

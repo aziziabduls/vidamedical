@@ -32,7 +32,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "9.39.1",
-    "eslint-config-next": "^15.5.29",
+    "eslint-config-next": "^16.4.5",
     "firebase-tools": "^13.11.2",
     "shadcn": "^4.23.0",
     "tailwindcss": "4.1.11",

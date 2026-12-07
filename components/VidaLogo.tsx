@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import React from 'react';
 
 interface VidaLogoProps {
@@ -6,29 +7,26 @@ interface VidaLogoProps {
 }
 
 /**
- * Crisp typographic reproduction of the Vida Medical Centre lockup
- * (`| VIDA` over `MEDICAL CENTRE`), matching the brand identity cleanly on both light and navy surfaces.
+ * Vida Medical Centre brand lockup rendered from the official `/images/vida_logo.jpg` asset.
  */
 export default function VidaLogo({ variant = 'dark', className = '' }: VidaLogoProps) {
   const isLight = variant === 'light';
-  const barColor = isLight ? 'bg-white/85' : 'bg-[#0472B5]';
-  const titleColor = isLight ? 'text-white' : 'text-[#0472B5]';
-  const subtitleColor = isLight ? 'text-sky-100/90' : 'text-[#0472B5]';
 
   return (
-    <span className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <span className={`w-[2px] h-9 rounded-full shrink-0 ${barColor}`} aria-hidden="true" />
-      <span className="flex flex-col leading-none">
-        <span
-          className={`text-[21px] sm:text-[23px] font-bold tracking-[0.04em] leading-[0.95] ${titleColor}`}
-        >
-          VIDA
-        </span>
-        <span
-          className={`text-[9.5px] sm:text-[10px] font-medium tracking-[0.14em] mt-1 leading-none ${subtitleColor}`}
-        >
-          MEDICAL CENTRE
-        </span>
+    <span
+      className={`inline-flex items-center select-none ${isLight ? 'bg-white rounded-sm px-2.5 py-0 shadow-sm' : ''
+        } ${className}`}
+    >
+      <span className="relative block h-11 sm:h-12 aspect-[5/2] overflow-hidden">
+        <Image
+          src="/images/logo-vida.jpg"
+          alt="Vida Medical Centre"
+          width={1080}
+          height={1080}
+          priority
+          className={`w-full h-full object-cover object-center ${isLight ? '' : 'mix-blend-multiply'
+            }`}
+        />
       </span>
     </span>
   );

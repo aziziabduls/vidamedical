@@ -9,7 +9,7 @@ export const CLINIC_CONTACT = {
   addressTitle: 'The Vida Building, Lantai 6',
   addressLine:
     'Jl. Perjuangan No.8, RT.1/RW.7, Kebon Jeruk, Kec. Kebon Jeruk, Jakarta Barat 11530',
-  hoursShort: 'Senin – Sabtu, 08.00 – 20.00 WIB',
+  hoursShort: "Senin – Jum'at, 08.00 – 17.00 WIB (Sabtu, 08.00 – 13.00 WIB) ",
   sundayHours: 'Minggu & Hari Libur: Janji temu khusus & Homecare on-call',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=The+Vida+Building+Jl+Raya+Perjuangan+Kebon+Jeruk+Jakarta+Barat',
@@ -269,3 +269,214 @@ export const PROMO_OFFERS: PromoOffer[] = [
     validUntil: 'Berlaku dengan janji temu',
   },
 ];
+
+export interface DoctorEducation {
+  degree: string;
+  institution: string;
+}
+
+export interface DoctorScheduleItem {
+  day: string;
+  hours: string;
+  note?: string;
+}
+
+export interface DoctorProfile {
+  slug: string;
+  name: string;
+  initials: string;
+  role: string;
+  unit: string;
+  specialtyTag: string;
+  experienceYears: string;
+  registrationLabel: string;
+  location: string;
+  languages: string[];
+  shortBio: string;
+  bio: string[];
+  education: DoctorEducation[];
+  focusAreas: string[];
+  schedule: DoctorScheduleItem[];
+  bookingCategory: 'vidaboost' | 'vidahealth' | 'vidafit' | 'homecare' | 'vaksinasi';
+  bookingOption: string;
+  relatedServiceHref: string;
+  relatedServiceLabel: string;
+  image?: string;
+  imageAlt?: string;
+}
+
+export const DOCTORS: DoctorProfile[] = [
+  {
+    slug: 'dr-nadia-kusuma-spgk',
+    name: 'dr. Nadia Kusuma, Sp.GK',
+    initials: 'NK',
+    role: 'Dokter Spesialis Gizi Klinis',
+    unit: 'VidaFit & Nutrisi Klinis',
+    specialtyTag: 'Gizi Klinis',
+    experienceYears: '11+ Tahun Pengalaman',
+    registrationLabel: 'Terdaftar KKI & PDGKI',
+    location: 'Poliklinik Gizi Klinis · Gedung The Vida Lt. 6',
+    languages: ['Bahasa Indonesia', 'English'],
+    shortBio:
+      'Membantu manajemen berat badan medis, evaluasi komposisi tubuh InBody 770, serta terapi nutrisi kondisi metabolik tanpa diet ekstrem.',
+    bio: [
+      'dr. Nadia Kusuma, Sp.GK memimpin layanan manajemen berat badan dan nutrisi klinis VidaFit di Vida Medical Centre. Pendekatan beliau berfokus pada keseimbangan metabolisme tubuh, pemeliharaan massa otot rangka, dan pola makan realistis yang dapat dipertahankan jangka panjang.',
+      'Dalam setiap sesi konsultasi, beliau memadukan hasil pemindaian komposisi tubuh InBody 770 dengan profil laboratorium metabolik pasien—seperti gula darah, HbA1c, dan profil lipid—untuk merancang rencana nutrisi yang presisi dan aman.',
+    ],
+    education: [
+      {
+        degree: 'Dokter Spesialis Gizi Klinis (Sp.GK)',
+        institution: 'Fakultas Kedokteran Universitas Indonesia',
+      },
+      {
+        degree: 'Pendidikan Profesi Dokter',
+        institution: 'Fakultas Kedokteran Universitas Indonesia',
+      },
+    ],
+    focusAreas: [
+      'Program manajemen berat badan medis VidaFit',
+      'Evaluasi komposisi lemak viseral & massa otot (InBody 770)',
+      'Terapi nutrisi medis untuk diabetes melitus, dislipidemia, dan hipertensi',
+      'Penyusunan rencana makan personal berbasis laju metabolisme basal (BMR)',
+    ],
+    schedule: [
+      { day: 'Senin & Rabu', hours: '09.00 – 15.00 WIB' },
+      { day: 'Jumat', hours: '09.00 – 14.00 WIB' },
+      { day: 'Sabtu', hours: '08.30 – 12.00 WIB', note: 'Dengan perjanjian' },
+    ],
+    bookingCategory: 'vidafit',
+    bookingOption: 'Konsultasi dr. Nadia Kusuma, Sp.GK (VidaFit)',
+    relatedServiceHref: '/layanan/medical-check-up',
+    relatedServiceLabel: 'Lihat Paket Check Up & InBody',
+  },
+  {
+    slug: 'dr-hendra-wijaya-spjp',
+    name: 'dr. Hendra Wijaya, Sp.JP, FIHA',
+    initials: 'HW',
+    role: 'Dokter Spesialis Jantung & Pembuluh Darah',
+    unit: 'Kardiologi Preventif & EKG',
+    specialtyTag: 'Kardiologi',
+    experienceYears: '14+ Tahun Pengalaman',
+    registrationLabel: 'Terdaftar KKI & PERKI',
+    location: 'Poli Kardiologi Preventif · Gedung The Vida Lt. 6',
+    languages: ['Bahasa Indonesia', 'English'],
+    shortBio:
+      'Berfokus pada deteksi dini risiko kardiovaskular, interpretasi EKG 12-Lead, serta pengelolaan hipertensi dan kolesterol terpadu.',
+    bio: [
+      'dr. Hendra Wijaya, Sp.JP, FIHA menangani konsultasi kardiologi preventif dan evaluasi kesehatan jantung bagi pasien dewasa maupun eksekutif di Vida Medical Centre. Beliau mengedepankan deteksi dini gangguan irama jantung serta faktor risiko vaskular sebelum munculnya keluhan berat.',
+      'Dengan dukungan pemeriksaan Elektrokardiogram (EKG 12-Lead) dan panel laboratorium lengkap di unit VidaHealth, dr. Hendra membantu pasien memahami profil risiko jantung secara jernih beserta langkah pencegahan yang terukur.',
+    ],
+    education: [
+      {
+        degree: 'Dokter Spesialis Jantung dan Pembuluh Darah (Sp.JP)',
+        institution: 'Fakultas Kedokteran Universitas Indonesia',
+      },
+      {
+        degree: 'Pendidikan Profesi Dokter',
+        institution: 'Fakultas Kedokteran Universitas Gadjah Mada',
+      },
+    ],
+    focusAreas: [
+      'Interpretasi Elektrokardiogram (EKG 12-Lead) dan evaluasi aritmia',
+      'Stratifikasi risiko kardiovaskular 10 tahun dan pencegahan penyakit jantung koroner',
+      'Penatalaksanaan hipertensi esensial dan gangguan profil lipid',
+      'Evaluasi kebugaran jantung pada program Medical Check Up Executive',
+    ],
+    schedule: [
+      { day: 'Selasa & Kamis', hours: '10.00 – 16.00 WIB' },
+      { day: 'Sabtu', hours: '09.00 – 13.00 WIB' },
+    ],
+    bookingCategory: 'vidahealth',
+    bookingOption: 'Konsultasi dr. Hendra Wijaya, Sp.JP (Kardiologi & MCU)',
+    relatedServiceHref: '/layanan/medical-check-up',
+    relatedServiceLabel: 'Lihat Paket Medical Check Up',
+  },
+  {
+    slug: 'dr-clara-santoso',
+    name: 'dr. Clara Santoso',
+    initials: 'CS',
+    role: 'Dokter Umum & Koordinator Layanan Preventif',
+    unit: 'VidaHealth MCU, VidaBoost & Home Care',
+    specialtyTag: 'Kedokteran Umum',
+    experienceYears: '8+ Tahun Pengalaman',
+    registrationLabel: 'Terdaftar KKI & IDI Jakarta Barat',
+    location: 'Klinik Umum & Lounge VidaBoost · Gedung The Vida Lt. 6',
+    languages: ['Bahasa Indonesia', 'English'],
+    shortBio:
+      'Mendampingi pemeriksaan Medical Check Up rutin, skrining pra-vaksinasi dewasa, supervisi infus VidaBoost, dan kunjungan Home Care.',
+    bio: [
+      'dr. Clara Santoso merupakan dokter umum purnawaktu di Vida Medical Centre yang mengoordinasikan layanan pemeriksaan preventif harian, terapi infus mikronutrien VidaBoost, serta kunjungan medis Home Care di area Kebon Jeruk dan sekitarnya.',
+      'Dikenal dengan gaya konsultasi yang sabar dan komunikatif, beliau memastikan setiap pasien mendapatkan skrining tanda vital yang cermat sebelum tindakan infus vitamin maupun vaksinasi, serta penjelasan hasil lab yang mudah dipahami.',
+    ],
+    education: [
+      {
+        degree: 'Pendidikan Profesi Dokter Umum',
+        institution: 'Fakultas Kedokteran Unika Atma Jaya Jakarta',
+      },
+      {
+        degree: 'Sertifikasi Vaksinologi Dewasa & Pelayanan Preventif Klinis',
+        institution: 'Jakarta',
+      },
+    ],
+    focusAreas: [
+      'Pemeriksaan fisik dan konseling hasil VidaHealth Medical Check Up',
+      'Skrining kelayakan medis dan supervisi infus mikronutrien VidaBoost',
+      'Imunisasi dewasa & perjalanan (Influenza, HPV, Pneumokokus, Hepatitis)',
+      'Kunjungan dokter Home Care dan evaluasi perawatan luka medis',
+    ],
+    schedule: [
+      { day: "Senin – Jum'at", hours: '08.00 – 17.00 WIB' },
+      { day: 'Sabtu', hours: '08.00 – 13.00 WIB' },
+    ],
+    bookingCategory: 'vidaboost',
+    bookingOption: 'Konsultasi dr. Clara Santoso (MCU / VidaBoost / Vaksinasi)',
+    relatedServiceHref: '/layanan/vitamin-booster',
+    relatedServiceLabel: 'Lihat Layanan Vitamin Booster',
+  },
+  {
+    slug: 'dr-rizky-pratama-spa',
+    name: 'dr. Rizky Pratama, Sp.A',
+    initials: 'RP',
+    role: 'Dokter Spesialis Anak',
+    unit: 'Kesehatan Anak & Imunisasi Keluarga',
+    specialtyTag: 'Kesehatan Anak',
+    experienceYears: '10+ Tahun Pengalaman',
+    registrationLabel: 'Terdaftar KKI & IDAI',
+    location: 'Poli Ibu & Anak · Gedung The Vida Lt. 6',
+    languages: ['Bahasa Indonesia', 'English'],
+    shortBio:
+      'Menangani pemantauan tumbuh kembang anak, jadwal imunisasi IDAI yang aman, serta konsultasi nutrisi dan kesehatan anak.',
+    bio: [
+      'dr. Rizky Pratama, Sp.A berpraktik di layanan kesehatan anak dan imunisasi keluarga Vida Medical Centre. Beliau mendampingi orang tua dalam memantau kurva pertumbuhan, perkembangan motorik, serta pemenuhan jadwal imunisasi anak sesuai rekomendasi Ikatan Dokter Anak Indonesia (IDAI).',
+      'Dengan suasana ruang konsultasi yang tenang dan ramah anak di Gedung The Vida, dr. Rizky berkomitmen menghadirkan pengalaman kunjungan medis yang nyaman bagi bayi, balita, hingga remaja.',
+    ],
+    education: [
+      {
+        degree: 'Dokter Spesialis Ilmu Kesehatan Anak (Sp.A)',
+        institution: 'Fakultas Kedokteran Universitas Padjadjaran',
+      },
+      {
+        degree: 'Pendidikan Profesi Dokter',
+        institution: 'Fakultas Kedokteran Universitas Padjadjaran',
+      },
+    ],
+    focusAreas: [
+      'Imunisasi dasar dan lanjutan anak sesuai rekomendasi IDAI',
+      'Pemantauan kurva pertumbuhan, berat badan, dan perkembangan anak',
+      'Konsultasi nutrisi bayi, MPASI, dan masalah alergi anak',
+      'Penanganan infeksi saluran napas dan keluhan umum pediatrik',
+    ],
+    schedule: [
+      { day: 'Senin, Rabu & Jumat', hours: '13.00 – 17.00 WIB' },
+      { day: 'Sabtu', hours: '08.30 – 12.30 WIB' },
+    ],
+    bookingCategory: 'vaksinasi',
+    bookingOption: 'Konsultasi dr. Rizky Pratama, Sp.A (Anak & Imunisasi)',
+    relatedServiceHref: '/layanan/vaksinasi',
+    relatedServiceLabel: 'Lihat Layanan Vaksinasi',
+  },
+];
+
+export function getDoctorBySlug(slug: string): DoctorProfile | undefined {
+  return DOCTORS.find((doctor) => doctor.slug === slug);
+}

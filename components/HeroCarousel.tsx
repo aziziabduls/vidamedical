@@ -193,9 +193,8 @@ export default function HeroCarousel() {
               className="p-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0472B5] rounded-full"
             >
               <span
-                className={`block h-2 rounded-full transition-all duration-300 ${
-                  isActive ? 'w-5 bg-[#0472B5]' : 'w-2 bg-slate-300 hover:bg-slate-400'
-                }`}
+                className={`block h-2 rounded-full transition-all duration-300 ${isActive ? 'w-5 bg-[#0472B5]' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                  }`}
               />
             </button>
           );

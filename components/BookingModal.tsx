@@ -233,9 +233,9 @@ function BookingModalInner({
         {/* Modal Header */}
         <div className="px-5 py-4 bg-[#F6F9FC] border-b border-slate-200 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#0472B5] text-white flex items-center justify-center font-semibold text-xs">
+            {/* <div className="w-8 h-8 rounded-lg bg-[#0472B5] text-white flex items-center justify-center font-semibold text-xs">
               V
-            </div>
+            </div> */}
             <div>
               <h3 id="booking-modal-title" className="text-sm font-semibold text-[#0B2545] leading-tight">
                 Reservasi Jadwal Layanan Medis
@@ -341,11 +341,10 @@ function BookingModalInner({
                       key={cat.id}
                       type="button"
                       onClick={() => handleCategoryChange(cat.id)}
-                      className={`py-2 px-2.5 rounded-lg font-medium border transition-colors text-center truncate cursor-pointer ${
-                        category === cat.id
-                          ? 'border-[#0472B5] bg-[#0472B5] text-white'
-                          : 'border-slate-200 bg-[#F6F9FC] text-slate-600 hover:text-[#0B2545]'
-                      }`}
+                      className={`py-2 px-2.5 rounded-lg font-medium border transition-colors text-center truncate cursor-pointer ${category === cat.id
+                        ? 'border-[#0472B5] bg-[#0472B5] text-white'
+                        : 'border-slate-200 bg-[#F6F9FC] text-slate-600 hover:text-[#0B2545]'
+                        }`}
                     >
                       {cat.label}
                     </button>
@@ -378,11 +377,10 @@ function BookingModalInner({
                   <button
                     type="button"
                     onClick={() => setVisitType('clinic')}
-                    className={`py-2 px-3 rounded-lg font-medium border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                      visitType === 'clinic'
-                        ? 'border-[#0472B5] bg-[#EBF4FB] text-[#0472B5]'
-                        : 'border-slate-200 bg-white text-slate-600 hover:text-[#0B2545]'
-                    }`}
+                    className={`py-2 px-3 rounded-lg font-medium border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${visitType === 'clinic'
+                      ? 'border-[#0472B5] bg-[#EBF4FB] text-[#0472B5]'
+                      : 'border-slate-200 bg-white text-slate-600 hover:text-[#0B2545]'
+                      }`}
                   >
                     <MapPin className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
                     <span className="truncate">Klinik Gedung The Vida</span>
@@ -391,11 +389,10 @@ function BookingModalInner({
                   <button
                     type="button"
                     onClick={() => setVisitType('homecare')}
-                    className={`py-2 px-3 rounded-lg font-medium border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                      visitType === 'homecare'
-                        ? 'border-[#0472B5] bg-[#EBF4FB] text-[#0472B5]'
-                        : 'border-slate-200 bg-white text-slate-600 hover:text-[#0B2545]'
-                    }`}
+                    className={`py-2 px-3 rounded-lg font-medium border flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${visitType === 'homecare'
+                      ? 'border-[#0472B5] bg-[#EBF4FB] text-[#0472B5]'
+                      : 'border-slate-200 bg-white text-slate-600 hover:text-[#0B2545]'
+                      }`}
                   >
                     <Clock className="w-3.5 h-3.5 shrink-0" strokeWidth={1.5} />
                     <span className="truncate">Home Care ke rumah</span>
